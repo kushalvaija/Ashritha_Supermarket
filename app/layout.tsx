@@ -10,7 +10,6 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://ashrithasupermarket-orcin.vercel.app"),
   openGraph: { title: "Ashritha Supermarket", description: "Fresh everyday essentials, close to home.", type: "website" },
   robots: { index: true, follow: true },
-  icons: { icon: "/ashritha-wordmark.svg" }
 };
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return <html lang="en"><body><SiteHeader />{children}
