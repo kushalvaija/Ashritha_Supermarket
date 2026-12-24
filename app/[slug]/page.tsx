@@ -43,6 +43,7 @@ const pages: Record<string, PageContent> = {
   ], note: "DRAFT — pending business and legal review. This notice is not a substitute for a policy approved by Ashritha Group." }
 };
 
+export const dynamicParams = false;
 export function generateStaticParams() { return Object.keys(pages).map(slug => ({ slug })); }
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
