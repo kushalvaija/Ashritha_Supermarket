@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 116" role="img" aria-labelledby="title desc">
+<title id="title">Ashritha Supermarket</title><desc id="desc">Ashritha Supermarket wordmark with a green leaf and golden basket symbol.</desc>
+<rect width="520" height="116" rx="18" fill="#FFFAEF"/>
+<g transform="translate(16 14)">
+<path d="M40 5C18 12 8 31 16 50c18-2 34-16 35-39C48 8 44 6 40 5Z" fill="#2D7A52"/>
+<path d="M45 13 22 44" fill="none" stroke="#FFFAEF" stroke-width="3" stroke-linecap="round"/>
+<path d="M8 49h54l-7 36H15L8 49Z" fill="#FFBF38" stroke="#14583F" stroke-width="3" stroke-linejoin="round"/>
+<path d="M20 49c1-13 8-21 15-21s14 8 15 21" fill="none" stroke="#14583F" stroke-width="4" stroke-linecap="round"/>
+<path d="M25 60v15M39 60v15M52 60v15" stroke="#14583F" stroke-width="3" stroke-linecap="round"/>
+</g>
+<text x="92" y="53" font-family="Nunito, Arial, sans-serif" font-size="31" font-weight="900" letter-spacing="-1.2" fill="#14583F">ASHRITHA</text>
+<text x="94" y="79" font-family="Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="3.2" fill="#53695C">SUPERMARKET</text>
+<text x="94" y="99" font-family="Arial, sans-serif" font-size="9" font-weight="700" letter-spacing="1.6" fill="#9A7100">PART OF ASHRITHA GROUP</text>
+</svg>
