@@ -19,13 +19,17 @@ test("primary and footer navigation reach all main pages", async ({ page }) => {
 test("store search, area filtering and empty state work", async ({ page }) => {
   await page.goto("/stores/");
   await page.getByLabel("Search stores").fill("Demo Market A");
+  await expect(page.locator(".store-card")).toHaveCount(1);
   await expect(page.getByRole("heading", { name: "Demo Market A" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Demo Market B" })).toHaveCount(0);
   await page.getByLabel("Search stores").fill("");
+  await expect(page.locator(".store-card")).toHaveCount(2);
   await page.getByLabel("Filter by area").selectOption("Sample area B");
+  await expect(page.locator(".store-card")).toHaveCount(1);
   await expect(page.getByRole("heading", { name: "Demo Market B" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Demo Market A" })).toHaveCount(0);
   await page.getByLabel("Search stores").fill("no matching store");
+  await expect(page.locator(".store-card")).toHaveCount(0);
   await expect(page.getByRole("status")).toContainText("No sample stores match");
 });
 
@@ -40,7 +44,7 @@ test("mobile menu supports keyboard and open/close interaction", async ({ page }
   await expect(close).toBeVisible();
   await expect(close).toHaveAttribute("aria-expanded", "true");
   await page.getByRole("navigation", { name: "Main navigation" }).getByRole("link", { name: "Stores" }).click();
-  await expect(page).toHaveURL(/\\/stores\\/$/);
+  await expect(page).toHaveURL("http://127.0.0.1:3000/stores/");
 });
 
 test("all routes support direct entry and refresh", async ({ page }) => {
