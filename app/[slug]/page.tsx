@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import StoreDirectory from "@/components/StoreDirectory";
+import { departments, editorialStories } from "@/lib/site-data";
 
 type Section = { title: string; body: string; points?: string[] };
 type PageContent = { title: string; intro: string; kicker: string; sections: Section[]; note?: string };
@@ -8,7 +9,7 @@ type PageContent = { title: string; intro: string; kicker: string; sections: Sec
 const pages: Record<string, PageContent> = {
   departments: { kicker: "Explore the aisles", title: "Our departments", intro: "A thoughtful overview of the everyday grocery categories that bring the Ashritha Supermarket experience together. Explore the essentials and plan your next in-store visit.", sections: [
     { title: "Fresh produce", body: "Bring colour to everyday meals with fruits and vegetables for snacks, salads and home-cooked favourites.", points: ["Seasonal fruit inspiration", "Vegetables for everyday cooking", "Fresh ideas for the family table"] },
-    { title: "Rice and pulses", body: "Discover the pantry staples at the heart of many much-loved meals, from daily rice dishes to comforting dals and pulses." },
+    { title: "Rice and pulses", body: "Discover pantry staples at the heart of many much-loved meals, from daily rice dishes to comforting dals and pulses." },
     { title: "Dairy", body: "Explore everyday dairy essentials for breakfast, tea time, cooking and family meals." },
     { title: "Cooking essentials", body: "Find the inspiration behind everyday cooking with pantry ingredients, spices, condiments and kitchen staples." },
     { title: "Snacks", body: "A category for tea-time favourites, quick bites and treats to share with family and friends." },
@@ -16,7 +17,6 @@ const pages: Record<string, PageContent> = {
   ], note: "Department descriptions are general editorial guidance. Specific brands, product ranges and availability may vary by store and have not been published." },
   experience: { kicker: "The Ashritha experience", title: "Everyday shopping, made welcoming.", intro: "A supermarket visit is about more than picking up essentials. Explore familiar departments, find inspiration for home cooking and plan a convenient in-person visit.", sections: [
     { title: "A clear way to explore", body: "Browse the supermarket's core departments before you visit, with helpful category descriptions that make it easier to know what to look for." },
-    { title: "Inspired by everyday kitchens", body: "From comforting tomato pappu to lemon rice and vegetable upma, everyday meals begin with familiar ingredients and simple inspiration.", points: ["Ideas for everyday meals", "Familiar pantry staples", "Fresh inspiration for home cooking"] },
     { title: "Quality and freshness", body: "Freshness and product-quality information should reflect the supermarket's approved operating standards. Detailed sourcing, handling and quality claims will be published only after business verification." },
     { title: "Plan an in-store visit", body: "Check the store directory for location details that have been confirmed by the business. Sample entries are labelled and should not be used for navigation." }
   ], note: "This page describes the intended customer experience. It does not make unverified claims about sourcing, certifications, sustainability, awards or service guarantees." },
@@ -49,12 +49,13 @@ export async function generateMetadata({ params }: { params: { slug: string } })
 }
 export default function InfoPage({ params }: { params: { slug: string } }) {
   const page = pages[params.slug];
-  if (!page) return <main className="section wrap"><h1>Page not found</h1><Link href="/">Return home</Link></main>;
-  return <main>
+  if (!page) return <main id="main-content" className="section wrap"><h1>Page not found</h1><Link href="/">Return home</Link></main>;
+  return <main id="main-content">
     <section className="page-hero"><div className="wrap"><span className="eyebrow dark">{page.kicker}</span><h1>{page.title}</h1><p>{page.intro}</p></div></section>
     <section className="section"><div className="wrap">
-      {params.slug === "stores" ? <StoreDirectory /> : <div className="grid content-grid">{page.sections.map((section, index) => <article className="card content-card" key={section.title}><span className="card-index">{String(index + 1).padStart(2, "0")}</span><h2>{section.title}</h2><p className="muted">{section.body}</p>{section.points && <ul>{section.points.map(point => <li key={point}>{point}</li>)}</ul>}</article>)}</div>}
-      {page.note && <p className="editorial-note">{page.note}</p>}
+      {params.slug === "stores" ? <StoreDirectory /> : params.slug === "departments" ? <div className="grid department-grid">{departments.map(item => <article className="card department-card" key={item.slug}><img className="department-photo" src={item.image} alt={item.alt} width="900" height="620" loading="lazy" /><div className="department-copy"><h2>{item.name}</h2><p className="muted">{item.description}</p></div></article>)}</div> : <div className="grid content-grid">{page.sections.map((section, index) => <article className="card content-card" key={section.title}><span className="card-index">{String(index + 1).padStart(2, "0")}</span><h2>{section.title}</h2><p className="muted">{section.body}</p>{section.points && <ul>{section.points.map(point => <li key={point}>{point}</li>)}</ul>}</article>)}</div>}
+      {params.note && <p className="editorial-note">{page.note}</p>}
+      {params.slug === "experience" && <div className="editorial-stories"><div className="section-head"><span className="eyebrow dark">From everyday kitchens</span><h2>Familiar flavours, everyday inspiration.</h2><p className="muted">A few familiar meal ideas to celebrate everyday cooking. These are editorial inspirations, not recipes or product availability claims.</p></div><div className="grid">{editorialStories.map(story => <article className="card story-card" key={story.title}><img src={story.image} alt={story.alt} width="900" height="620" loading="lazy" /><div><h3>{story.title}</h3><p className="muted">{story.description}</p></div></article>)}</div></div>}
       <div className="page-cta"><div><h2>Explore Ashritha Supermarket</h2><p className="muted">Discover departments and plan an in-person visit.</p></div><div className="actions"><Link className="btn" href="/stores/">Find a store</Link><Link className="btn outline" href="/departments/">Browse departments</Link></div></div>
     </div></section>
   </main>;
