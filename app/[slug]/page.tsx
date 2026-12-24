@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import StoreDirectory from "@/components/StoreDirectory";
 import { departments, editorialStories } from "@/lib/site-data";
 
@@ -51,7 +52,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 export default async function InfoPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const page = pages[slug];
-  if (!page) return <main id="main-content" className="section wrap"><h1>Page not found</h1><Link href="/">Return home</Link></main>;
+  if (!page) notFound();
   return <main id="main-content">
     <section className="page-hero"><div className="wrap"><span className="eyebrow dark">{page.kicker}</span><h1>{page.title}</h1><p>{page.intro}</p></div></section>
     <section className="section"><div className="wrap">
