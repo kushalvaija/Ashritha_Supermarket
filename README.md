@@ -20,7 +20,7 @@ This is an informational website only. It intentionally excludes e-commerce, pro
 ## Tech stack
 
 - Next.js App Router (16)
-- React 18
+- React 19
 - Strict TypeScript
 - Tailwind CSS and CSS design tokens
 - Vitest unit/content tests
@@ -74,19 +74,21 @@ The Playwright suite covers:
 - Horizontal overflow at 360px, 390px, 768px and 1440px
 - Desktop and mobile homepage screenshots
 
-The GitHub Actions workflow runs the unit tests, static production build and browser tests. It generates a package lockfile if one is not yet present and commits it to the repository. Screenshot and test artifacts are retained for 14 days.
+The GitHub Actions workflow runs the unit tests, static production build and browser tests. Screenshot and test artifacts are retained for 14 days.
 
-## Content, sample data and photography
+## Content, sample data and visual assets
 
-Brand, navigation, department, editorial and sample-store content is centralized in `lib/site-data.ts`. The two store entries — **Demo Market A** and **Demo Market B** — are fictional layout examples and must never be used for navigation. Department and editorial photographs are illustrative remote Unsplash image assets; replace them with business-approved photography and usage rights before public commercial launch.
+Brand, navigation, department, editorial and sample-store content is centralized in `lib/site-data.ts`. The header and footer use an original Ashritha Supermarket project wordmark at `public/ashritha-wordmark.svg`. This is a temporary project identity created for the internship deliverable, not a supplied or officially approved corporate logo.
 
-No real contact details, addresses, opening hours, awards, certifications, sourcing partnerships, statistics or customer testimonials have been invented.
+The Snacks department uses an original local SVG illustration at `public/snacks-illustration.svg`, so that category no longer depends on a missing external snack photo. Other department and editorial photographs are illustrative remote Unsplash image assets; replace them with business-approved photography and usage rights before public commercial launch.
+
+The two store entries — **Demo Market A** and **Demo Market B** — are fictional layout examples and must never be used for navigation. No real contact details, addresses, opening hours, awards, certifications, sourcing partnerships, statistics or customer testimonials have been invented.
 
 ## Business inputs still required before official publication
 
 These are client-owned facts and cannot responsibly be fabricated:
 
-- Approved Ashritha Supermarket logo, brand assets and brand guidelines
+- Official Ashritha Supermarket logo, brand assets and brand guidelines (the project wordmark is temporary)
 - Approved corporate story, mission and final brand copy
 - Official store names, addresses, map links, opening hours and facilities
 - Verified customer-support phone number, email and business address
