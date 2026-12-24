@@ -19,7 +19,7 @@ This is an informational website only. It intentionally excludes e-commerce, pro
 
 ## Tech stack
 
-- Next.js App Router (14)
+- Next.js App Router (16)
 - React 18
 - Strict TypeScript
 - Tailwind CSS and CSS design tokens
@@ -29,7 +29,7 @@ This is an informational website only. It intentionally excludes e-commerce, pro
 
 ## Requirements
 
-- Node.js 20 LTS recommended
+- Node.js 20.9+ (Node 20 LTS recommended)
 - npm 10 recommended
 
 ## Install and run
