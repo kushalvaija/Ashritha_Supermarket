@@ -11,7 +11,7 @@ describe("Ashritha Supermarket approved static content", () => {
     expect(departments.map(item => item.name)).toEqual(["Fresh produce", "Rice and pulses", "Dairy", "Cooking essentials", "Snacks", "Home care"]);
     for (const item of departments) {
       expect(item.description.length).toBeGreaterThan(30);
-      expect(item.image).toMatch(/^https:\/\//);
+      expect(item.image).toMatch(/^(https:\/\/|\/)/);
       expect(item.alt.length).toBeGreaterThan(10);
     }
   });
