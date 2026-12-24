@@ -26,6 +26,7 @@ jobs:
       - name: Refresh, audit and commit npm lockfile
         if: github.event_name == 'push'
         run: |
+          rm -f package-lock.json
           npm install --package-lock-only
           npm audit fix
           git config user.name "github-actions[bot]"
