@@ -19,3 +19,5 @@ a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}button,a,
 .editorial-stories{margin-top:64px}.story-card{padding:0;overflow:hidden}.story-card img{display:block;width:100%;height:210px;object-fit:cover}.story-card>div{padding:18px 22px 22px}.story-card h3{margin:0 0 7px;color:var(--leaf)}.story-card p{margin:0}
 
 .links a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px}.editorial-stories .section-head{margin-bottom:24px}
+
+h1,h2,h3{font-family:"Nunito","DM Sans",Arial,sans-serif}
