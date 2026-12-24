@@ -18,6 +18,7 @@ test("primary and footer navigation reach all main pages", async ({ page }) => {
 
 test("store search, area filtering and empty state work", async ({ page }) => {
   await page.goto("/stores/");
+  await page.waitForLoadState("networkidle");
   await page.getByLabel("Search stores").fill("Demo Market A");
   await expect(page.locator(".store-card")).toHaveCount(1);
   await expect(page.getByRole("heading", { name: "Demo Market A" })).toBeVisible();
@@ -36,6 +37,7 @@ test("store search, area filtering and empty state work", async ({ page }) => {
 test("mobile menu supports keyboard and open/close interaction", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
+  await page.waitForLoadState("networkidle");
   const menu = page.getByRole("button", { name: "Open navigation menu" });
   await menu.focus();
   await expect(menu).toBeFocused();
@@ -95,4 +97,15 @@ test("skip link is the first keyboard stop and reaches main content", async ({ p
   await expect(skip).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(page).toHaveURL(/#main-content$/);
+});
+
+test("brand wordmark and local snacks artwork load successfully", async ({ page }) => {
+  await page.goto("/");
+  const logo = page.locator(".brand-logo");
+  await expect(logo).toBeVisible();
+  await expect.poll(() => logo.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
+  await page.goto("/departments/");
+  const snacks = page.locator('img[alt^="Illustration of Indian tea-time snacks"]');
+  await expect(snacks).toBeVisible();
+  await expect.poll(() => snacks.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
 });
