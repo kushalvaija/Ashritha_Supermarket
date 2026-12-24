@@ -43,19 +43,21 @@ const pages: Record<string, PageContent> = {
 };
 
 export function generateStaticParams() { return Object.keys(pages).map(slug => ({ slug })); }
-export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
-  const page = pages[params.slug];
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const page = pages[slug];
   return { title: page?.title ?? "Page not found", description: page?.intro ?? "Ashritha Supermarket information" };
 }
-export default function InfoPage({ params }: { params: { slug: string } }) {
-  const page = pages[params.slug];
+export default async function InfoPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const page = pages[slug];
   if (!page) return <main id="main-content" className="section wrap"><h1>Page not found</h1><Link href="/">Return home</Link></main>;
   return <main id="main-content">
     <section className="page-hero"><div className="wrap"><span className="eyebrow dark">{page.kicker}</span><h1>{page.title}</h1><p>{page.intro}</p></div></section>
     <section className="section"><div className="wrap">
-      {params.slug === "stores" ? <StoreDirectory /> : params.slug === "departments" ? <div className="grid department-grid">{departments.map(item => <article className="card department-card" key={item.slug}><img className="department-photo" src={item.image} alt={item.alt} width="900" height="620" loading="lazy" /><div className="department-copy"><h2>{item.name}</h2><p className="muted">{item.description}</p></div></article>)}</div> : <div className="grid content-grid">{page.sections.map((section, index) => <article className="card content-card" key={section.title}><span className="card-index">{String(index + 1).padStart(2, "0")}</span><h2>{section.title}</h2><p className="muted">{section.body}</p>{section.points && <ul>{section.points.map(point => <li key={point}>{point}</li>)}</ul>}</article>)}</div>}
+      {slug === "stores" ? <StoreDirectory /> : slug === "departments" ? <div className="grid department-grid">{departments.map(item => <article className="card department-card" key={item.slug}><img className="department-photo" src={item.image} alt={item.alt} width="900" height="620" loading="lazy" /><div className="department-copy"><h2>{item.name}</h2><p className="muted">{item.description}</p></div></article>)}</div> : <div className="grid content-grid">{page.sections.map((section, index) => <article className="card content-card" key={section.title}><span className="card-index">{String(index + 1).padStart(2, "0")}</span><h2>{section.title}</h2><p className="muted">{section.body}</p>{section.points && <ul>{section.points.map(point => <li key={point}>{point}</li>)}</ul>}</article>)}</div>}
       {page.note && <p className="editorial-note">{page.note}</p>}
-      {params.slug === "experience" && <div className="editorial-stories"><div className="section-head"><span className="eyebrow dark">From everyday kitchens</span><h2>Familiar flavours, everyday inspiration.</h2><p className="muted">A few familiar meal ideas to celebrate everyday cooking. These are editorial inspirations, not recipes or product availability claims.</p></div><div className="grid">{editorialStories.map(story => <article className="card story-card" key={story.title}><img src={story.image} alt={story.alt} width="900" height="620" loading="lazy" /><div><h3>{story.title}</h3><p className="muted">{story.description}</p></div></article>)}</div></div>}
+      {slug === "experience" && <div className="editorial-stories"><div className="section-head"><span className="eyebrow dark">From everyday kitchens</span><h2>Familiar flavours, everyday inspiration.</h2><p className="muted">A few familiar meal ideas to celebrate everyday cooking. These are editorial inspirations, not recipes or product availability claims.</p></div><div className="grid">{editorialStories.map(story => <article className="card story-card" key={story.title}><img src={story.image} alt={story.alt} width="900" height="620" loading="lazy" /><div><h3>{story.title}</h3><p className="muted">{story.description}</p></div></article>)}</div></div>}
       <div className="page-cta"><div><h2>Explore Ashritha Supermarket</h2><p className="muted">Discover departments and plan an in-person visit.</p></div><div className="actions"><Link className="btn" href="/stores/">Find a store</Link><Link className="btn outline" href="/departments/">Browse departments</Link></div></div>
     </div></section>
   </main>;
