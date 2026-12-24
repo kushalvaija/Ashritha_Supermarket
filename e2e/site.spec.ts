@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { mkdir } from "node:fs/promises";
 
 const routes = ["/", "/departments/", "/experience/", "/stores/", "/about/", "/contact/", "/privacy/"];
 const viewports = [360, 390, 768, 1440];
@@ -38,7 +39,7 @@ test("mobile menu supports keyboard and open/close interaction", async ({ page }
   const close = page.getByRole("button", { name: "Close navigation menu" });
   await expect(close).toHaveAttribute("aria-expanded", "true");
   await page.getByRole("navigation", { name: "Main navigation" }).getByRole("link", { name: "Stores" }).click();
-  await expect(page).toHaveURL(/\\/stores\\/$/);
+  await expect(page).toHaveURL(/\/stores\/$/);
 });
 
 test("all routes support direct entry and refresh", async ({ page }) => {
@@ -65,6 +66,15 @@ test("custom 404 page is displayed for an unknown route", async ({ page }) => {
   const response = await page.goto("/this-page-does-not-exist/");
   expect(response?.status()).toBe(404);
   await expect(page.getByRole("heading", { name: "This page is not on our shelves." })).toBeVisible();
+});
+
+test("captures desktop and mobile homepage handover screenshots", async ({ page }) => {
+  await mkdir("artifacts", { recursive: true });
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.goto("/");
+  await page.screenshot({ path: "artifacts/home-desktop.png", fullPage: true });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.screenshot({ path: "artifacts/home-mobile.png", fullPage: true });
 });
 
 test("metadata is present on the homepage", async ({ page }) => {
