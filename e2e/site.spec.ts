@@ -82,3 +82,12 @@ test("metadata is present on the homepage", async ({ page }) => {
   await expect(page).toHaveTitle(/Ashritha Supermarket/);
   await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", /Discover Ashritha Supermarket/);
 });
+
+test("skip link is the first keyboard stop and reaches main content", async ({ page }) => {
+  await page.goto("/");
+  await page.keyboard.press("Tab");
+  const skip = page.getByRole("link", { name: "Skip to main content" });
+  await expect(skip).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/#main-content$/);
+});
