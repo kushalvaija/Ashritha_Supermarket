@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 620" role="img" aria-labelledby="title desc">
+<title id="title">Indian tea-time snacks</title><desc id="desc">Illustration of samosas, savoury crisps, banana chips and biscuits arranged for sharing.</desc>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFF6DF"/><stop offset="1" stop-color="#F6DCA9"/></linearGradient><linearGradient id="plate" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFFFFF"/><stop offset="1" stop-color="#E9E3D4"/></linearGradient></defs>
+<rect width="900" height="620" fill="url(#bg)"/>
+<circle cx="450" cy="310" r="236" fill="#E9C77E" opacity=".35"/>
+<ellipse cx="452" cy="346" rx="330" ry="202" fill="#B77D35" opacity=".18"/>
+<ellipse cx="450" cy="324" rx="326" ry="198" fill="url(#plate)" stroke="#D7C9A9" stroke-width="10"/>
+<ellipse cx="450" cy="324" rx="291" ry="165" fill="#FFFDF7" stroke="#E7DCC6" stroke-width="4"/>
+<!-- samosas -->
+<g stroke="#B76B22" stroke-width="7" stroke-linejoin="round">
+<path d="M245 286 333 147 423 286Z" fill="#EAA13C"/><path d="M328 279 422 136 511 282Z" fill="#F2B64F"/><path d="M408 290 499 153 589 291Z" fill="#E89B32"/>
+</g>
+<g fill="#FFD47A" opacity=".85"><path d="m330 177-8 14m-15 22-8 14m113-63-7 14m-14 22-7 14m111-65-7 14m-13 22-8 14" stroke="#FFD47A" stroke-width="7" stroke-linecap="round"/></g>
+<!-- banana chips bowl -->
+<ellipse cx="270" cy="405" rx="118" ry="58" fill="#D6B57D"/><ellipse cx="270" cy="394" rx="112" ry="52" fill="#F5E8C9"/>
+<g fill="#F1C35E" stroke="#C78A30" stroke-width="4"><ellipse cx="218" cy="385" rx="35" ry="17" transform="rotate(24 218 385)"/><ellipse cx="270" cy="373" rx="36" ry="18" transform="rotate(-18 270 373)"/><ellipse cx="316" cy="398" rx="35" ry="17" transform="rotate(18 316 398)"/><ellipse cx="250" cy="418" rx="35" ry="17" transform="rotate(-8 250 418)"/><ellipse cx="304" cy="424" rx="31" ry="15" transform="rotate(23 304 424)"/></g>
+<!-- crunchy snack bowl -->
+<ellipse cx="602" cy="405" rx="122" ry="61" fill="#D6B57D"/><ellipse cx="602" cy="392" rx="116" ry="55" fill="#F8E9C7"/>
+<g fill="#D99A36" stroke="#B97725" stroke-width="3"><path d="m518 383 25-15 24 19-18 22-29-5Z"/><path d="m559 365 24-16 27 20-14 24-31-4Z"/><path d="m606 375 28-14 23 22-17 21-29-6Z"/><path d="m648 394 24-13 19 21-16 22-28-7Z"/><path d="m574 414 23-17 25 19-17 22-29-5Z"/></g>
+<!-- biscuits -->
+<g fill="#D9A05A" stroke="#B77D3C" stroke-width="5"><circle cx="394" cy="463" r="34"/><circle cx="465" cy="469" r="34"/><circle cx="536" cy="460" r="34"/></g>
+<g fill="#F8D79D"><circle cx="384" cy="453" r="4"/><circle cx="404" cy="473" r="4"/><circle cx="455" cy="459" r="4"/><circle cx="474" cy="480" r="4"/><circle cx="526" cy="450" r="4"/><circle cx="545" cy="472" r="4"/></g>
+<text x="450" y="565" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="700" letter-spacing="2" fill="#14583F">TEA-TIME FAVOURITES</text>
+</svg>
