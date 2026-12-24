@@ -1,60 +1,104 @@
 # Ashritha Supermarket
 
-A responsive, informational brand website for **Ashritha Supermarket**, part of Ashritha Group. The site introduces the brand, showcases six grocery departments, describes the intended in-store experience and provides a searchable sample store directory.
+A responsive, static corporate brand website for **Ashritha Supermarket**, part of Ashritha Group. Its purpose is to introduce the brand, showcase six grocery departments, describe the in-store experience and help visitors discover store information.
 
 ## Scope
 
-This is a static, frontend-only corporate website. It does not provide e-commerce, product prices, live stock information, customer accounts, checkout, online payments, shopping lists, contact-form submissions, backend APIs or databases.
+This is an informational website only. It intentionally excludes e-commerce, product/SKU catalogues, prices, offers, stock availability, shopping lists, customer accounts, checkout, payments, order fulfilment, backend APIs, databases, contact-form submissions and analytics features.
 
 ## Pages
 
-- Home — brand introduction, department preview and visit prompts
-- Departments — fresh produce, rice and pulses, dairy, cooking essentials, snacks and home care
-- Experience — in-store discovery and everyday kitchen inspiration
-- Stores — searchable and filterable illustrative sample directory
-- About — brand purpose and Ashritha Group identity
-- Contact — store assistance guidance and verified-details placeholder
-- Privacy — draft static-site privacy notice pending business review
-- Custom 404 page
+- **Home** — brand introduction, photo-led hero, six department previews, experience highlights and featured sample-store preview
+- **Departments** — editorial overview of fresh produce, rice and pulses, dairy, cooking essentials, snacks and home care
+- **Experience** — in-store discovery and familiar everyday-kitchen inspiration
+- **Stores** — searchable and area-filterable illustrative sample directory with an empty state
+- **About** — brand purpose and Ashritha Group identity
+- **Contact** — customer-assistance guidance and verified-details notice
+- **Privacy** — draft static-site privacy notice pending business/legal approval
+- **404** — custom not-found page
 
-## Run locally
+## Tech stack
 
-Requires Node.js 18.17+ (Node 20 LTS recommended).
+- Next.js App Router (14)
+- React 18
+- Strict TypeScript
+- Tailwind CSS and CSS design tokens
+- Vitest unit/content tests
+- Playwright browser acceptance tests
+- Static export to `out/`
+
+## Requirements
+
+- Node.js 20 LTS recommended
+- npm 10 recommended
+
+## Install and run
 
 ```bash
 npm install
 npm run dev
 ```
 
-## Build and tests
+Open `http://localhost:3000`.
+
+## Test and build
 
 ```bash
 npm test
-npm run build
 npm run test:e2e
+npm run build
 ```
 
-Playwright browser tests require the browser binary to be installed:
+Playwright installs Chromium in CI. For local browser testing:
 
 ```bash
 npx playwright install chromium
+npm run test:e2e
 ```
 
-The Next.js static export generates the `out/` directory.
+The production static site is generated in `out/`. Preview it locally with:
 
-## Before public business launch
+```bash
+npx serve out
+```
 
-The visual and editorial content is populated, but these business-owned details still require confirmation:
+## Responsive and accessibility checks
 
-- Approved logo, brand assets and usage guidelines
-- Final approved corporate story, mission and brand copy
+The Playwright suite covers:
+- Primary and footer navigation
+- Store name search, area filtering and empty results
+- Keyboard operation of the mobile navigation
+- Direct route entry and refresh
+- Custom 404 response
+- Metadata presence
+- Horizontal overflow at 360px, 390px, 768px and 1440px
+- Desktop and mobile homepage screenshots
+
+The GitHub Actions workflow runs the unit tests, static production build and browser tests. It generates a package lockfile if one is not yet present and commits it to the repository. Screenshot and test artifacts are retained for 14 days.
+
+## Content, sample data and photography
+
+Brand, navigation, department, editorial and sample-store content is centralized in `lib/site-data.ts`. The two store entries — **Demo Market A** and **Demo Market B** — are fictional layout examples and must never be used for navigation. Department and editorial photographs are illustrative remote Unsplash image assets; replace them with business-approved photography and usage rights before public commercial launch.
+
+No real contact details, addresses, opening hours, awards, certifications, sourcing partnerships, statistics or customer testimonials have been invented.
+
+## Business inputs still required before official publication
+
+These are client-owned facts and cannot responsibly be fabricated:
+
+- Approved Ashritha Supermarket logo, brand assets and brand guidelines
+- Approved corporate story, mission and final brand copy
 - Official store names, addresses, map links, opening hours and facilities
 - Verified customer-support phone number, email and business address
-- Approved store, produce and editorial photography with usage rights
-- Business-approved privacy notice and hosting/privacy review
+- Store, produce and editorial photography with usage rights
+- Approved privacy notice and confirmation of hosting/data-handling disclosures
 
-The two store directory entries are fictional examples labelled as samples. Do not use them for navigation. No real contact details, awards, certifications, sourcing claims, statistics or customer testimonials have been invented.
+Until those are supplied, sample entries remain labelled, contact details remain unlisted and the privacy notice remains marked as a draft.
 
 ## Deployment
 
-The project is configured for Next.js static export and can be deployed to Vercel from the connected GitHub repository. Push changes to the production branch to trigger a new deployment when the repository integration is active.
+The project is configured for Next.js static export and Vercel deployment from the connected GitHub repository. Production domain currently configured in metadata and sitemap:
+
+https://ashrithasupermarket-orcin.vercel.app/
+
+Push commits to `main` to trigger the connected production deployment. Verify the Vercel deployment status and test the deployed routes after each release.
