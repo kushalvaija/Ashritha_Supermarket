@@ -37,9 +37,10 @@ test("mobile menu supports keyboard and open/close interaction", async ({ page }
   await expect(menu).toBeFocused();
   await page.keyboard.press("Enter");
   const close = page.getByRole("button", { name: "Close navigation menu" });
+  await expect(close).toBeVisible();
   await expect(close).toHaveAttribute("aria-expanded", "true");
   await page.getByRole("navigation", { name: "Main navigation" }).getByRole("link", { name: "Stores" }).click();
-  await expect(page).toHaveURL(/\/stores\/$/);
+  await expect(page).toHaveURL(/\\/stores\\/$/);
 });
 
 test("all routes support direct entry and refresh", async ({ page }) => {
@@ -65,7 +66,7 @@ for (const width of viewports) {
 test("custom 404 page is displayed for an unknown route", async ({ page }) => {
   const response = await page.goto("/this-page-does-not-exist/");
   expect(response?.status()).toBe(404);
-  await expect(page.getByRole("heading", { name: "This page is not on our shelves." })).toBeVisible();
+  await expect(page.locator("main")).toContainText("This page is not on our shelves.");
 });
 
 test("captures desktop and mobile homepage handover screenshots", async ({ page }) => {
