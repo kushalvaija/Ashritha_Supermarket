@@ -38,3 +38,9 @@ export const footerNavigation = [
 ] as const;
 
 export const publicRoutes = ["/", "/departments/", "/experience/", "/stores/", "/about/", "/contact/", "/privacy/"] as const;
+
+export const editorialStories = [
+  { title: "Tomato pappu", description: "A comforting home-style favourite that celebrates simple pantry ingredients.", image: "https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=85", alt: "A bowl of comforting home-cooked lentil dish" },
+  { title: "Lemon rice", description: "A bright everyday meal inspired by familiar flavours and kitchen staples.", image: "https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=900&q=85", alt: "A prepared rice dish served in a bowl" },
+  { title: "Vegetable upma", description: "An everyday breakfast idea with vegetables and familiar pantry essentials.", image: "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=900&q=85", alt: "A warm Indian breakfast dish" }
+] as const;
