@@ -23,24 +23,22 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Generate, audit and commit npm lockfile when missing
+      - name: Refresh, audit and commit npm lockfile
         if: github.event_name == 'push'
         run: |
-          if [ ! -f package-lock.json ]; then
-            npm install --package-lock-only
-            npm audit fix
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add package-lock.json package.json
-            if ! git diff --cached --quiet; then
-              git pull --rebase origin main
-              git commit -m "chore: add audited npm lockfile [skip ci]"
-              git push
-            fi
+          npm install --package-lock-only
+          npm audit fix
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add package-lock.json package.json
+          if ! git diff --cached --quiet; then
+            git pull --rebase origin main
+            git commit -m "chore: refresh audited npm lockfile [skip ci]"
+            git push
           fi
       - name: Install dependencies
         run: |
-          if [ -f package-lock.json ]; then npm ci; else npm install; fi
+          if [ "${{ github.event_name }}" = "pull_request" ]; then npm install; else npm ci; fi
       - name: Audit production dependencies
         run: npm audit --omit=dev --audit-level=high
       - run: npm test
